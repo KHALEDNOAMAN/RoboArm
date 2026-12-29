@@ -1,4 +1,4 @@
-# 6-DOF RoboArm & Simulator
+# RoboArm & Simulator
 
 ![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
 ![C++](https://img.shields.io/badge/Language-C++-blue)
@@ -6,12 +6,12 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 ## 🤖 Overview
-A 6-DOF Robot Arm with Inverse Kinematics, Trajectory Planning, and an Interactive 3D Claw Machine Simulator. Features both Arduino firmware and a playable web game.
+A 5-axis robot arm with a gripper (6 servos), with Inverse Kinematics, Trajectory Planning, and an Interactive 3D Claw Machine Simulator. Features both Arduino firmware and a playable web game.
 
 ## ✨ Features
 - **Inverse Kinematics:** Analytical IK solver for precise positioning.
-- **Trajectory Planning:** Cubic spline interpolation for smooth movements.
-- **Servo Calibration:** Easy calibration routines for physical servos.
+- **Trajectory Planning:** Joint-space interpolation with a cubic smoothstep (3t² - 2t³) for smooth starts and stops.
+- **Joint Limits:** Per-joint minimum and maximum angles in `firmware/include/config.h`.
 - **3D Claw Machine Simulator:** Interactive web-based 3D simulation.
 - **Arduino Firmware:** Real-time motor control.
 - **Joint Angle Visualization:** Real-time 3D feedback.
@@ -78,9 +78,9 @@ The Inverse Kinematics solver uses an analytical approach to calculate joint ang
 5. **3D Visualization** renders the arm in real-time using Three.js
 
 ### Motion Control
-- **Joint Space**: Each servo moves independently at calibrated speed
-- **Cartesian Space**: End-effector follows a straight line in 3D
-- **Cubic Spline**: Smooth acceleration/deceleration profiles
+- **Joint Space**: Each servo moves independently, capped at a set maximum speed
+- **Cartesian Space** (planned): End-effector following a straight line in 3D
+- **Cubic smoothstep**: Smooth acceleration/deceleration profiles
 
 ---
 
